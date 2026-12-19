@@ -1,0 +1,10 @@
+{
+  "name": "leafnote-local",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A local browser notebook with tags, archive and portable backups.",
+  "type": "module",
+  "scripts": { "start": "node server.js", "test": "node --test", "check": "node --check server.js && node --check public/app.js && node --check public/model.js" },
+  "engines": { "node": ">=22" },
+  "license": "MIT"
+}

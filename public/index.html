@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leafnote — Local notebook</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<aside>
+  <a class="brand" href="/">◈ <span>Leafnote<small>YOUR QUIET CORNER</small></span></a>
+  <button id="new" class="primary" data-i18n="new">＋ 新筆記</button>
+  <nav><button data-view="all" class="active" data-i18n="all">所有筆記</button><button data-view="pinned" data-i18n="pinned">釘選</button><button data-view="archive" data-i18n="archive">封存</button></nav>
+  <p class="eyebrow" data-i18n="tags">標籤</p><div id="tags"></div>
+  <div class="aside-bottom"><span class="local-dot"></span><span data-i18n="local">僅儲存在此瀏覽器</span><p data-i18n="backupHint">定期匯出備份，保留你的想法。</p></div>
+</aside>
+<main>
+  <header><div><p class="eyebrow">A LITTLE SPACE TO THINK</p><h1 id="heading">所有筆記</h1><p id="count"></p></div><div class="tools"><button id="lang">English</button><button id="export" data-i18n="export">匯出備份</button><button id="import" data-i18n="import">匯入備份</button></div></header>
+  <div class="search-row"><input id="search" type="search" aria-label="搜尋筆記" placeholder="搜尋想法、標籤或片段…"><span class="chip" data-i18n="offline">離線可用 · 不需帳號</span></div>
+  <div id="message" role="status" aria-live="polite"></div>
+  <div id="notes" class="notes"></div>
+  <div id="empty" class="empty"><span>✧</span><h2 data-i18n="emptyTitle">讓下一個想法，有個位置。</h2><p data-i18n="emptyHint">建立第一則筆記，或載入範例探索功能。</p><button id="sample" data-i18n="sample">載入範例筆記</button></div>
+  <footer><span>LEAFNOTE / 0.1.0</span><span data-i18n="footer">你的資料，你的節奏。</span></footer>
+</main>
+<dialog id="editor"><form id="form"><div class="modal-head"><p class="eyebrow" data-i18n="edit">筆記編輯器</p><button type="button" id="close" data-i18n="close">關閉</button></div><label for="title" data-i18n="title">標題</label><input id="title" maxlength="200"><label for="body" data-i18n="body">內容（純文字）</label><textarea id="body" rows="13" maxlength="100000"></textarea><label for="tag-input" data-i18n="tagInput">標籤，以逗號分隔</label><input id="tag-input"><div class="modal-actions"><label class="checkbox"><input id="pin" type="checkbox"><span data-i18n="pin">釘選筆記</span></label><button class="primary" type="submit" data-i18n="save">儲存筆記</button></div><p id="editor-error" role="alert"></p></form></dialog>
+<dialog id="confirm"><p id="confirm-text"></p><div class="modal-actions"><button id="cancel-confirm" data-i18n="cancel">取消</button><button id="yes-confirm" class="primary" data-i18n="confirm">確認</button></div></dialog>
+<input id="file" type="file" accept="application/json,.json" hidden>
+<script type="module" src="/app.js"></script>
+</body></html>
